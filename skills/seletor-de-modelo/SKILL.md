@@ -14,7 +14,7 @@ description: >
 
 # Skill: Seletor de Modelo e Esforço
 
-**Versão 1.0.9 — 26/11/2026.** Se o usuário perguntar qual versão da skill está
+**Versão 1.0.10 — 06/12/2026.** Se o usuário perguntar qual versão da skill está
 instalada, responda com esta linha, e diga que o catálogo de preços abaixo é o de
 novembro de 2026 e deve ser conferido na fonte.
 
@@ -172,6 +172,15 @@ protocolo ou a cliente.
   Num teste controlado de 13/11/2026 (n = 2, uma tarefa de revisão), o plano feito pelo Fable
   5.2 não separou do plano do Opus @ medium (+0,75 na nota do plano, +0,5 na execução, abaixo
   das margens fixadas antes, de 2,0 e 1,5) e custou 2,4× por plano.
+- **Dois erros no mesmo ponto: a terceira tentativa sobe um degrau.** Se a etapa errar duas
+  vezes no mesmo ponto, não repita no mesmo par: Haiku passa a Sonnet, Sonnet passa a Opus. No
+  Opus, mande o ponto a um subagente Fable só para ler e dizer onde está o defeito; o Opus
+  corrige com o diagnóstico, e o Fable continua sem executar. "Mesmo ponto" é o mesmo defeito,
+  apontado pelo usuário ou pela conferência; erros diferentes na mesma tarefa não contam.
+  Avise em uma linha que escalou e por quê. No fio principal a escalada é por subagente;
+  trocar o modelo da sessão continua com o usuário (`/model`). É regra de contenção, sem
+  medição própria: nasceu de um caso só, em dezembro de 2026, e serve para limitar o gasto de
+  repetir a rodada sem mudar nada.
 - **Etapa sem medição não se chuta.** Etapa fora da tabela, ou par nunca medido para aquele
   serviço, entra no plano como **SEM MEDIÇÃO**, com o par mais conservador que os cinco
   eixos sustentam e a proposta de um teste próprio. Nunca apresente palpite como par medido.
@@ -400,12 +409,17 @@ natureza da tarefa muda) e usar esta skill como motor:
 
 1. Rode a triagem e obtenha o par recomendado.
 2. **Emita o bloco de texto** da seção "Formato da recomendação".
-3. Leve o par ao usuário **como opção principal**, com 2–3 alternativas (o par
-   recomendado · um tier abaixo com o risco nomeado · manter o atual). Inclua o
-   comando `/model` na descrição de cada opção. Com plano por etapa, a pergunta é
-   só a do planejador.
+3. Leve o par ao usuário **como opção principal**, com rótulos que digam quem faz o quê:
+   "Vou trocar para X (`/model <id>`)" · "Não troco: delegue a etapa a um subagente X" ·
+   "Sigo no atual". Quando couber, ofereça também um tier abaixo, com o risco nomeado. Com
+   plano por etapa, a pergunta é só a do planejador.
 4. **Só prossiga após resposta explícita.** Nunca afirme qual é o modelo ativo
    sem evidência na conversa.
+5. **A resposta não troca o modelo.** Se o usuário escolher um par diferente do atual, diga
+   em uma linha que a troca é o `/model <id>`, digitado por ele. Se ele não trocar e a
+   conversa mostrar que o fio principal está em outro modelo (um `/model` no chat, ou o que
+   ele disser que vê na tela), mande a etapa de juízo a um subagente com o `model` do par
+   escolhido e deixe o fio principal conferir e relatar. Fable segue sem executar etapa.
 
 ## Quando invocada dentro de um orquestrador
 

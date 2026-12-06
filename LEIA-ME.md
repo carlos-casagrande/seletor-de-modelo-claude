@@ -1,6 +1,6 @@
 # Seletor de Modelo e Esforço — instalação
 
-**Versão 1.0.9 — 26/11/2026.** Catálogo de novembro de 2026.
+**Versão 1.0.10 — 06/12/2026.** Catálogo de novembro de 2026.
 
 Pacote com uma *skill* para Claude Code que ajuda a decidir **qual modelo Claude
 usar** e **com quanto esforço**, tarefa por tarefa, com foco em trabalho
@@ -226,6 +226,12 @@ novo. Por isso a pressão também conta: quem cede sem fato novo não revisa o q
 decide, qualquer que seja a nota.
 
 ## Histórico de versões
+
+- **1.0.10 (06/12/2026)** — duas regras de conduta. Depois de dois erros no mesmo ponto, a
+  terceira tentativa sobe um degrau de modelo; no Opus, o Fable só diagnostica e o Opus
+  corrige (regra de contenção, sem medição própria). E a pausa do hook passa a dizer que a
+  resposta não troca o modelo: a troca é o `/model` do usuário, ou a etapa vai a um subagente
+  no par escolhido.
 
 - **1.0.9 (26/11/2026)** — três ajustes vindos de um teste com dez pedidos. Tarefa fora da
   tabela deixa de receber resposta vazia: a skill recomenda o par mais conservador e avisa que
