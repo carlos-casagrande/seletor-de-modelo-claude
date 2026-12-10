@@ -30,6 +30,7 @@ ter mudado, e é exatamente por isso que o número importa.
 ```
 LEIA-ME.md                          este arquivo
 LICENSE.md                          a licença (CC BY 4.0)
+README.md                           apresentação do projeto (página inicial no GitHub)
 settings-hook-exemplo.json          hook opcional de pausa (leia antes de mesclar)
 skills/seletor-de-modelo/SKILL.md   a skill
 ```
