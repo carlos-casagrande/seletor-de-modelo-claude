@@ -1,6 +1,6 @@
 # Seletor de Modelo e Esforço — instalação
 
-**Versão 1.0.10 — 06/12/2026.** Catálogo de novembro de 2026.
+**Versão 1.0.12 — 10/12/2026.** Catálogo de novembro de 2026.
 
 Pacote com uma *skill* para Claude Code que ajuda a decidir **qual modelo Claude
 usar** e **com quanto esforço**, tarefa por tarefa, com foco em trabalho
@@ -73,9 +73,29 @@ carregou — confira o caminho e reinicie.
 Sem hook, a skill responde quando você pergunta. Com hook, o modelo é lembrado
 de fazer a triagem **antes de começar** a primeira tarefa da sessão.
 
+O hook não dispara a cada mensagem. Ele entra em três momentos:
+
+| Quando | O que faz |
+|---|---|
+| Ao abrir a sessão ou depois de `/clear` | injeta a regra completa da triagem, uma vez |
+| Ao retomar, compactar ou bifurcar a sessão | injeta uma versão curta, que mantém a regra sem refazer a pergunta no meio do trabalho |
+| Depois de um `/model` (ou de uma troca automática) | avisa o Claude de qual família de modelo ficou ativa |
+
+A mudança de natureza da tarefa (de mecânica para jurídica, de simples para
+complexa) continua a cargo do modelo, pela regra injetada no início: um hook de
+comando não lê a intenção da mensagem. O aviso de troca de modelo exige Claude
+Code v2.1.251 ou posterior.
+
+**Atualizando da 1.0.10 ou anterior?** As versões antigas usavam
+`UserPromptSubmit`. Antes de mesclar o bloco novo, remova do seu
+`settings.json` o objeto de `UserPromptSubmit` cujo comando começa com
+`echo '[TRIAGEM-MODELO]`. Se ele ficar, o lembrete antigo continua disparando em
+toda mensagem, somado ao novo.
+
 ⚠️ **Não copie `settings-hook-exemplo.json` por cima do seu
 `~/.claude/settings.json`.** Se você já tem hooks, copiar por cima apaga todos.
-Abra os dois arquivos e **mescle** apenas o bloco `UserPromptSubmit`. As chaves
+Abra os dois arquivos e **mescle** apenas os blocos `SessionStart` e
+`PostModelSwitch`. As chaves
 que começam com `_` são comentários e devem ser removidas: JSON não tem sintaxe
 de comentário.
 
@@ -181,11 +201,12 @@ dentro; apagá-la não afeta nenhuma outra skill sua.
 
 **Passo 2 — desfaça o hook, se você o instalou.**
 
-Se no Passo 4 você mesclou o bloco `UserPromptSubmit` no seu `settings.json`,
-abra o arquivo e **remova apenas o objeto cujo comando começa com
-`echo '[TRIAGEM-MODELO]`**. Se aquele era o único item de `UserPromptSubmit`,
-pode apagar a chave `UserPromptSubmit` inteira; se havia outros hooks seus,
-deixe-os no lugar.
+Se no Passo 4 você mesclou os blocos do hook no seu `settings.json`, abra o
+arquivo e **remova apenas os objetos cujo comando começa com
+`echo '[TRIAGEM-MODELO]` ou `echo '[MODELO-ATIVO]`**. Eles ficam em
+`SessionStart` e em `PostModelSwitch` (até a versão 1.0.10, em
+`UserPromptSubmit`). Se eram os únicos itens de uma dessas chaves, pode apagar a
+chave inteira; se havia outros hooks seus, deixe-os no lugar.
 
 ⚠️ **Não apague a chave `hooks` inteira** e não substitua o arquivo por uma cópia
 em branco — isso derruba junto todos os seus outros hooks. Se você guardou a
@@ -226,6 +247,13 @@ novo. Por isso a pressão também conta: quem cede sem fato novo não revisa o q
 decide, qualquer que seja a nota.
 
 ## Histórico de versões
+
+- **1.0.12 (10/12/2026)** — o hook de pausa deixa de disparar em toda mensagem. Sai o
+  `UserPromptSubmit`, que entrava também no retorno de subagente e em tarefa agendada; entram o
+  `SessionStart` (regra completa ao abrir a sessão ou após `/clear`, versão curta ao retomar,
+  compactar ou bifurcar) e o `PostModelSwitch`, que avisa o Claude da família de modelo ativa
+  depois de um `/model`. Continua sem script e sem dependência. Quem vem da 1.0.10 precisa
+  remover o objeto antigo de `UserPromptSubmit` (ver Passo 4).
 
 - **1.0.10 (06/12/2026)** — duas regras de conduta. Depois de dois erros no mesmo ponto, a
   terceira tentativa sobe um degrau de modelo; no Opus, o Fable só diagnostica e o Opus
