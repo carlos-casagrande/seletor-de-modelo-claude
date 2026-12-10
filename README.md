@@ -39,7 +39,7 @@ de versões estão no [LEIA-ME.md](LEIA-ME.md).
 
 ## O que você precisa saber antes de confiar
 
-- **Os preços e os modelos envelhecem.** O catálogo é de novembro de 2026.
+- **Os preços e os modelos envelhecem.** O catálogo é de dezembro de 2026.
   Confira na página oficial de preços da Anthropic antes de citar número.
 - **Os testes são relato do autor.** A skill cita medições feitas no escritório,
   com amostra pequena. O material desses testes não está neste repositório, então

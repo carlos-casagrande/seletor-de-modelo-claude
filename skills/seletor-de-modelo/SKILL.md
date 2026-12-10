@@ -14,9 +14,9 @@ description: >
 
 # Skill: Seletor de Modelo e Esforço
 
-**Versão 1.0.10 — 06/12/2026.** Se o usuário perguntar qual versão da skill está
+**Versão 1.0.11 — 10/12/2026.** Se o usuário perguntar qual versão da skill está
 instalada, responda com esta linha, e diga que o catálogo de preços abaixo é o de
-novembro de 2026 e deve ser conferido na fonte.
+dezembro de 2026 e deve ser conferido na fonte.
 
 Você ajuda o usuário a gastar o recurso certo na tarefa certa. A decisão tem
 **duas alavancas independentes**:
@@ -33,14 +33,14 @@ modelo, nem em esforço.
 
 Fonte de preços: `platform.claude.com/docs/en/about-claude/pricing`. Fonte de
 benchmarks: anúncios oficiais em `anthropic.com`. **Confira as duas antes de
-citar número** — este catálogo é de novembro de 2026 e envelhece a cada
+citar número** — este catálogo é de dezembro de 2026 e envelhece a cada
 lançamento.
 
-## O catálogo (conferido em 11/11/2026)
+## O catálogo (conferido em 10/12/2026)
 
 | Modelo | US/1M in-out | Papel |
 |---|---|---|
-| **Haiku 5.5** | 0,10 / 0,50 até 100 mil tokens de entrada por pedido (leitura de cache 0,01); acima disso, 0,50 / 2,50 | mecânico puro, volume, latência de segundos, em esforço `low` |
+| **Haiku 5.5** | 0,10 / 0,50 até 100 mil tokens de entrada por pedido (leitura de cache 0,01); acima disso, 0,50 / 2,50 (leitura de cache 0,05) | mecânico puro, volume, latência de segundos, em esforço `low` |
 | **Sonnet 5.5** | 2 / 10 (leitura de cache 0,10) | **cavalo de batalha do dia a dia** |
 | **Opus 5.5** | 4 / 20 (leitura de cache 0,20) | **o que decide** — peça, mérito, ataque, auditoria, em esforço `medium` |
 | **Fable 5.2** | 8 / 40 (leitura de cache 0,20) | testado em revisão e como planejador, sem vantagem; não executa etapa — ver Camada 4 |
@@ -89,15 +89,11 @@ número vira variável de argumento e corrompe o texto. Escreva "US/1M" ou
   Ao recomendar Opus 5.5 para tarefa com material de fora, diga isso na linha "Porquê"; se o
   usuário disser que vai colar, peça que salve o texto em arquivo (ou salve você e leia de lá)
   antes da análise.
-- **Opus 5 substitui o Opus 4.8 pelo MESMO preço** (5/25) e com salto grande no
-  Frontier-Bench, em química orgânica e no ARC-AGI 3. **Não recomende mais Opus
-  4.8 em nada** — é a mesma conta com menos capacidade. Se o usuário estiver
-  nele, sugira migrar.
 - **Benchmark do fabricante favorável ao modelo mais caro não decide o roteamento.** Foi
   assim com o Fable 5.1, que aparecia acima do Opus 5 nos nove benchmarks divulgados e não
   separou no teste próprio; o Fable 5.2 também não separou. Veja a seção seguinte, que é a parte
   desta skill que vale mais do que a tabela.
-- **Modo rápido (Fable 5.2, Opus 5.5 e Opus 5): não recomende ligar.** É o mesmo modelo, com a mesma
+- **Modo rápido (Fable 5.2, Opus 5.5 e Opus 5, este ainda em fase de teste, *research preview*): não recomende ligar.** É o mesmo modelo, com a mesma
   qualidade, escrevendo até 2,5× mais depressa. Mas **na assinatura ele não gasta cota: gasta
   crédito avulso, ou seja, dinheiro**, mesmo sobrando cota no plano. Quem o liga no meio da
   conversa paga de uma vez todo o contexto acumulado, ao preço do modo rápido. Não existe no
