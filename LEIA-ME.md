@@ -1,6 +1,6 @@
 # Seletor de Modelo e Esforço — instalação
 
-**Versão 1.0.10 — 06/12/2026.** Catálogo de novembro de 2026.
+**Versão 1.0.11 — 10/12/2026.** Catálogo de dezembro de 2026.
 
 Pacote com uma *skill* para Claude Code que ajuda a decidir **qual modelo Claude
 usar** e **com quanto esforço**, tarefa por tarefa, com foco em trabalho
@@ -227,6 +227,12 @@ novo. Por isso a pressão também conta: quem cede sem fato novo não revisa o q
 decide, qualquer que seja a nota.
 
 ## Histórico de versões
+
+- **1.0.11 (10/12/2026)** — catálogo reconferido na fonte oficial (preços, visão geral dos
+  modelos e calendário de descontinuação): nenhum preço mudou e não há modelo novo. Entram a
+  leitura de cache do Haiku 5.5 acima de 100 mil tokens (0,05) e a ressalva de que o modo
+  rápido do Opus 5 ainda está em fase de teste. Sai o item obsoleto "Opus 5 substitui o
+  Opus 4.8".
 
 - **1.0.10 (06/12/2026)** — duas regras de conduta. Depois de dois erros no mesmo ponto, a
   terceira tentativa sobe um degrau de modelo; no Opus, o Fable só diagnostica e o Opus

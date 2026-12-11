@@ -1,5 +1,5 @@
 {
-  "_versao": "Seletor de Modelo e Esforco 1.0.10 - 06/12/2026",
+  "_versao": "Seletor de Modelo e Esforco 1.0.11 - 10/12/2026",
   "_desinstalar": [
     "Para remover: apague deste arquivo APENAS o objeto cujo command comeca com",
     "echo '[TRIAGEM-MODELO]. Se ele era o unico item de UserPromptSubmit, a chave",
