@@ -1,5 +1,5 @@
 {
-  "_versao": "Seletor de Modelo e Esforco 1.0.12 - 10/12/2026",
+  "_versao": "Seletor de Modelo e Esforco 1.0.13 - 11/12/2026",
   "_desinstalar": [
     "Para remover: apague deste arquivo APENAS os objetos cujo command comeca com",
     "echo '[TRIAGEM-MODELO] (em SessionStart) ou echo '[MODELO-ATIVO] (em PostModelSwitch).",
@@ -41,7 +41,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo '[TRIAGEM-MODELO] Regra desta sessao inteira (nao sera repetida a cada mensagem). Antes da primeira tarefa substantiva, e de novo sempre que a NATUREZA da tarefa mudar (mecanica <-> juridica, simples <-> complexa), PARE e rode a skill seletor-de-modelo. Emita o bloco Tarefa / Recomendo / Porque / Trocar / Economia em TEXTO PURO, sem cartao visual e sem widget, e pergunte ao usuario se ele quer trocar de modelo ou de esforco, apresentando a recomendacao como opcao principal. NUNCA afirme qual modelo esta ativo sem evidencia real na conversa; um aviso [MODELO-ATIVO] conta como evidencia. So prossiga apos resposta explicita. PULE em: continuacao do mesmo trabalho, confirmacoes (sim, pode seguir), perguntas curtas, conversa trivial, retorno de subagente e tarefa agendada.'"
+            "command": "echo '[TRIAGEM-MODELO] Regra desta sessao inteira (nao sera repetida a cada mensagem). Antes da primeira tarefa substantiva, e de novo sempre que a NATUREZA da tarefa mudar (mecanica <-> juridica, simples <-> complexa), PARE e rode a skill seletor-de-modelo. Emita o bloco Tarefa / Recomendo / Porque / Trocar / Economia em TEXTO PURO, sem cartao visual e sem widget, e pergunte ao usuario se ele quer trocar de modelo ou de esforco, apresentando a recomendacao como opcao principal. NUNCA afirme qual modelo esta ativo sem evidencia real na conversa; um aviso [MODELO-ATIVO] conta como evidencia. So prossiga apos resposta explicita. PULE em: continuacao do mesmo trabalho, confirmacoes (sim, pode seguir), perguntas curtas (exceto as de prazo, que NAO pulam), conversa trivial, retorno de subagente e tarefa agendada.'"
           }
         ]
       },
