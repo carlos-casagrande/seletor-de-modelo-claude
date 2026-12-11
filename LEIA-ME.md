@@ -1,6 +1,6 @@
 # Seletor de Modelo e Esforço — instalação
 
-**Versão 1.0.13 — 11/12/2026.** Catálogo de dezembro de 2026.
+**Versão 1.0.14 — 11/12/2026.** Catálogo de dezembro de 2026.
 
 Pacote com uma *skill* para Claude Code que ajuda a decidir **qual modelo Claude
 usar** e **com quanto esforço**, tarefa por tarefa, com foco em trabalho
@@ -265,6 +265,15 @@ Run workflow (só publica se a tag ainda não existir).
 Para testar o empacotamento no seu computador: `scripts/empacotar-release.sh pasta-de-saida`.
 
 ## Histórico de versões
+
+- **1.0.14 (11/12/2026)** — fecha as ambiguidades achadas ao medir a consistência da
+  classificação (16 pedidos, 4 leituras independentes por subagentes Sonnet, 100% de acordo em
+  modelo e esforço, divergência só na marca de falta de medição; o teste lê a tabela, não mede
+  a qualidade do par). A marca SEM MEDIÇÃO e a frase "critério, não teste" passam a andar
+  juntas e cobrem também e-mail a cliente, ficha, leitura de autos e organização. "Conferência"
+  é a leitura por outra pessoa; sem declaração, conta como ausente. Tarefa fora da tabela sai
+  em `medium`. A escalada diz que o Haiku sobe de `low` para `medium` e em que esforço entra o
+  modelo seguinte. "Complexidade alta" e a fronteira entre revisão e ataque ganham critério.
 
 - **1.0.13 (11/12/2026)** — revisão geral da lógica, só por leitura, sem teste novo. A escada
   de escalada passa a subir primeiro o esforço, depois o modelo, e para no Opus devolvendo o

@@ -14,7 +14,7 @@ description: >
 
 # Skill: Seletor de Modelo e Esforço
 
-**Versão 1.0.13 — 11/12/2026.** Se o usuário perguntar qual versão da skill está
+**Versão 1.0.14 — 11/12/2026.** Se o usuário perguntar qual versão da skill está
 instalada, responda com esta linha, e diga que o catálogo de preços abaixo é o de
 dezembro de 2026 e deve ser conferido na fonte.
 
@@ -170,8 +170,10 @@ protocolo ou a cliente.
   das margens fixadas antes, de 2,0 e 1,5) e custou 2,4× por plano.
 - **Dois erros no mesmo ponto: antes de repetir, mude alguma coisa.** Se a etapa errar duas
   vezes no mesmo ponto, não repita no mesmo par. Primeiro, **suba o esforço um nível** (é o
-  degrau mais barato). Se o erro persistir, suba o modelo: Haiku passa a Sonnet, Sonnet passa a
-  Opus. No Opus, **pare**: devolva ao usuário o ponto exato do defeito, o que já foi tentado e
+  degrau mais barato; vale também para o Haiku, que a Camada 1 fixa em `low` só como ponto de
+  partida: `low` passa a `medium`). Se o erro persistir, suba o modelo: Haiku passa a Sonnet, Sonnet passa a
+  Opus; no modelo novo, comece pelo esforço da linha da tabela (ou `medium`, se a linha não
+  existir). No Opus, **pare**: devolva ao usuário o ponto exato do defeito, o que já foi tentado e
   uma proposta (outro enfoque, dado novo, ou decisão dele). O Fable não entra nessa escada:
   não separou do Opus em nenhum teste, e usá-lo como diagnosticador nunca foi medido. "Mesmo
   ponto" é o mesmo defeito, apontado pelo usuário ou pela conferência; erros diferentes na
@@ -261,7 +263,9 @@ Deixe o eixo mais forte decidir:
   23/09/2026 o achou não pior que o Opus 5 @ high). Não recomende acima sem motivo nomeado.
 - **Faixa na tabela (`low–medium`, `medium–high`): entregue um nível só.** Comece pelo de
   baixo. Suba para o de cima quando o resultado vai a protocolo ou a cliente sem outra
-  conferência, quando há armadilha conhecida (no prazo: feriado local, suspensão, termo
+  conferência (**conferência** é a leitura por outra pessoa antes de sair; a leitura do
+  próprio usuário que fez o pedido só conta se ele disser que vai revisar, e, não dizendo,
+  trate como sem conferência), quando há armadilha conhecida (no prazo: feriado local, suspensão, termo
   inicial duvidoso) ou quando o material é longo ou confuso. Se um desses motivos já aparece
   no pedido, recomende direto o de cima. Diga o motivo no "Porquê".
 - **xhigh** — trabalho agêntico/encadeado longo, **executado num fio só**. Se o trabalho for
@@ -306,7 +310,7 @@ Deixe o eixo mais forte decidir:
 | Rascunho de e-mail ou mensagem a cliente | low–medium |
 | Leitura de autos volumosos — primeira passada, mapa de fatos e provas | medium |
 | Organização de documentos do caso | medium |
-| Revisão de mérito de peça pronta (achar defeito), como executor em subagente; Opus @ medium em recurso a tribunal superior, prazo fatal ou complexidade alta | medium |
+| Revisão de mérito de peça pronta (achar defeito), como executor em subagente; Opus @ medium em recurso a tribunal superior, prazo fatal ou complexidade alta (matéria inédita ou controvertida, ou várias teses encadeadas) | medium |
 | Cálculo de prazo e conferência de tempestividade (inclui dizer a data em que o prazo vence, mesmo numa triagem) | medium–high |
 | Conferência de citações de peça pronta (a decisão ou o dispositivo existe e diz o que a peça afirma?) | medium, **SEM MEDIÇÃO**; só vale com consulta à fonte, nunca de memória; Haiku não |
 | Minuta a partir de modelo pronto; petição de juntada, ciência, expediente | high |
@@ -319,9 +323,11 @@ Deixe o eixo mais forte decidir:
 
 > **Linhas desta camada sem medição própria:** minuta a partir de modelo, juntada e expediente,
 > contestação pacificada, procuração e contrato, pesquisa exploratória, comunicação e
-> polimento. Os testes de 13/11/2026 mediram revisão de peça, ataque e rotina; **redação não
-> foi medida em Sonnet.** Ao recomendar uma delas, escreva no "Porquê" que o par é critério,
-> não teste. Dúvida se a matéria é pacificada ou se a peça sai sem conferência: Camada 3.
+> polimento, rascunho de e-mail ou mensagem a cliente, ficha de andamento, leitura de autos e
+> organização de documentos. Os testes de 13/11/2026 mediram revisão de peça, ataque e rotina; **redação não
+> foi medida em Sonnet.** Ao recomendar uma delas, marque **SEM MEDIÇÃO** no bloco
+> (na linha "Recomendo") e escreva no "Porquê" que o par é critério, não teste: as duas coisas
+> são a mesma, nunca uma sem a outra. Dúvida se a matéria é pacificada ou se a peça sai sem conferência: Camada 3.
 
 ### Camada 3 — o que decide (Opus 5.5)
 | Tarefa | Esforço |
@@ -331,7 +337,7 @@ Deixe o eixo mais forte decidir:
 | Dosimetria da pena; tese de nulidade; estratégia de defesa | medium |
 | Habeas corpus; resposta à acusação; alegações finais e memoriais penais | medium |
 | Pedidos em execução penal (progressão, livramento, remição, unificação, detração) | medium |
-| Ataque adversarial à própria peça, com os autos (o Sonnet empatou na detecção e cedeu sob pressão) | medium |
+| Ataque adversarial à própria peça, com os autos, quando o pedido é simular a parte contrária ou testar a tese; "revise e ache os defeitos" sem os autos é a revisão da Camada 2 (o Sonnet empatou na detecção e cedeu sob pressão) | medium |
 | Planejamento da sessão, no fio principal (ver "Planejar e delegar") | medium |
 | Auditoria ou planejamento de skill, hook, automação (a execução por diff conferível vai a Sonnet @ high ou subagente) | medium |
 | Parecer jurídico; análise de viabilidade | medium |
@@ -403,7 +409,9 @@ sobre o planejador; o par de cada etapa é decisão do plano.
 **Tarefa fora da tabela** (uma tradução, por exemplo): não devolva resposta vazia.
 Classifique pelos cinco eixos e recomende o par **mais conservador** que eles sustentam;
 na dúvida entre dois modelos, o de cima. Escreva no "Porquê" que o par é **SEM MEDIÇÃO**,
-escolhido por critério e não por teste, e sugira o teste próprio em meia linha.
+escolhido por critério e não por teste, e sugira o teste próprio em meia linha. Esforço:
+`medium` no Opus 5.5 e no Sonnet 5.5; `high` só com motivo nomeado nos eixos (a regra de
+"high como ponto de partida" vale para a recomendação com medição, não para este caso).
 
 **Pergunta que não é escolha de par** (modo rápido, "Pensamento", versão, diferença entre
 níveis de esforço): responda em uma a três frases diretas, sem o bloco. O bloco serve só
