@@ -1,5 +1,5 @@
 {
-  "_versao": "Seletor de Modelo e Esforco 1.0.13 - 11/12/2026",
+  "_versao": "Seletor de Modelo e Esforco 1.0.14 - 11/12/2026",
   "_desinstalar": [
     "Para remover: apague deste arquivo APENAS os objetos cujo command comeca com",
     "echo '[TRIAGEM-MODELO] (em SessionStart) ou echo '[MODELO-ATIVO] (em PostModelSwitch).",
