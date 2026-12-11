@@ -14,7 +14,7 @@ description: >
 
 # Skill: Seletor de Modelo e Esforço
 
-**Versão 1.0.11 — 10/12/2026.** Se o usuário perguntar qual versão da skill está
+**Versão 1.0.12 — 10/12/2026.** Se o usuário perguntar qual versão da skill está
 instalada, responda com esta linha, e diga que o catálogo de preços abaixo é o de
 dezembro de 2026 e deve ser conferido na fonte.
 
@@ -399,9 +399,13 @@ o conteúdo que o bloco já entrega.
 
 ## Quando invocada por um hook de pausa
 
-Se você instalou o hook do arquivo `settings-hook-exemplo.json`, ele lembra o
-modelo de parar antes da primeira tarefa substantiva da sessão (ou quando a
-natureza da tarefa muda) e usar esta skill como motor:
+Se você instalou o hook do arquivo `settings-hook-exemplo.json`, ele injeta a regra
+uma vez, ao abrir a sessão (aviso `[TRIAGEM-MODELO]`), e a repete em versão curta ao
+retomar ou compactar. A regra vale a sessão inteira: pare antes da primeira tarefa
+substantiva, e de novo quando a natureza da tarefa mudar, e use esta skill como motor.
+Na versão curta, não repita a pergunta se a triagem já foi feita e a tarefa é a mesma.
+Um aviso `[MODELO-ATIVO]` vem do próprio Claude Code depois de uma troca de modelo:
+ele é evidência da família ativa, e a troca, sozinha, não pede nova triagem.
 
 1. Rode a triagem e obtenha o par recomendado.
 2. **Emita o bloco de texto** da seção "Formato da recomendação".

@@ -1,37 +1,94 @@
 {
-  "_versao": "Seletor de Modelo e Esforco 1.0.11 - 10/12/2026",
+  "_versao": "Seletor de Modelo e Esforco 1.0.12 - 10/12/2026",
   "_desinstalar": [
-    "Para remover: apague deste arquivo APENAS o objeto cujo command comeca com",
-    "echo '[TRIAGEM-MODELO]. Se ele era o unico item de UserPromptSubmit, a chave",
-    "UserPromptSubmit inteira pode sair. NAO apague a chave 'hooks' inteira e nao",
-    "substitua o settings.json por uma copia em branco: isso derruba os seus outros",
-    "hooks junto. Depois, apague a pasta ~/.claude/skills/seletor-de-modelo e",
-    "reinicie o Claude Code. Passo a passo no LEIA-ME.md, secao 'Desinstalação'."
+    "Para remover: apague deste arquivo APENAS os objetos cujo command comeca com",
+    "echo '[TRIAGEM-MODELO] (em SessionStart) ou echo '[MODELO-ATIVO] (em PostModelSwitch).",
+    "Se eles eram os unicos itens de SessionStart ou de PostModelSwitch, a chave inteira",
+    "pode sair. NAO apague a chave 'hooks' inteira e nao substitua o settings.json por",
+    "uma copia em branco: isso derruba os seus outros hooks junto. Depois, apague a pasta",
+    "~/.claude/skills/seletor-de-modelo e reinicie o Claude Code. Passo a passo no",
+    "LEIA-ME.md, secao 'Desinstalação'."
+  ],
+  "_atualizando_de_1_0_10_ou_anterior": [
+    "As versoes ate a 1.0.10 usavam UserPromptSubmit. Antes de mesclar este bloco,",
+    "remova do seu settings.json o objeto de UserPromptSubmit cujo command comeca com",
+    "echo '[TRIAGEM-MODELO]. Se ficar, o lembrete antigo continua disparando em toda",
+    "mensagem, somado ao novo."
   ],
   "_leia_antes": [
     "Este arquivo é um EXEMPLO. Não o copie por cima do seu settings.json:",
     "se você já tem hooks configurados, copiar por cima APAGA todos eles.",
     "Abra o seu ~/.claude/settings.json e mescle apenas o bloco 'hooks' abaixo,",
-    "acrescentando o objeto de 'UserPromptSubmit' ao que já existir lá.",
+    "acrescentando os objetos de 'SessionStart' e 'PostModelSwitch' ao que já existir lá.",
     "Remova estas chaves que começam com _ antes de usar: são comentários,",
     "e o Claude Code não tem sintaxe de comentário em JSON.",
     "",
-    "O que este hook faz: injeta um lembrete no início de cada mensagem sua,",
-    "mandando o modelo rodar a triagem antes da primeira tarefa substantiva.",
-    "Ele NÃO troca o modelo e NÃO bloqueia nada — só lembra.",
+    "Quando cada hook dispara:",
+    "- SessionStart startup|clear: uma vez, ao abrir a sessão ou após /clear. Texto completo.",
+    "- SessionStart resume|compact|fork: ao retomar, compactar ou bifurcar. Texto curto,",
+    "  para a regra sobreviver à compactação sem refazer a pergunta no meio do trabalho.",
+    "- PostModelSwitch: depois de um /model (ou fallback automático), diz ao Claude a",
+    "  família ativa. Exige Claude Code v2.1.251 ou posterior.",
+    "Nenhum deles dispara a cada mensagem. A mudança de natureza da tarefa continua a",
+    "cargo do modelo, pela regra injetada no início: hook de comando não lê intenção.",
     "",
-    "Ele dispara em TODA mensagem, inclusive nas triviais. Se isso incomodar,",
-    "a saída é um script que guarde estado por sessão e só emita o texto longo",
-    "na primeira vez; a versão simples abaixo dispensa qualquer dependência."
+    "Eles NÃO trocam o modelo e NÃO bloqueiam nada: só lembram e informam."
   ],
   "hooks": {
-    "UserPromptSubmit": [
+    "SessionStart": [
       {
+        "matcher": "startup|clear",
         "hooks": [
           {
             "type": "command",
-            "command": "echo '[TRIAGEM-MODELO] Antes da primeira tarefa substantiva desta sessao, ou quando a NATUREZA da tarefa mudar (mecanica <-> juridica, simples <-> complexa), PARE e rode a skill seletor-de-modelo. Emita o bloco Tarefa / Recomendo / Porque / Trocar / Economia em TEXTO PURO, sem cartao visual e sem widget, e pergunte ao usuario se ele quer trocar de modelo ou de esforco, apresentando a recomendacao como opcao principal. NUNCA afirme qual modelo esta ativo sem evidencia real na conversa. So prossiga apos resposta explicita. PULE em: continuacao do mesmo trabalho, confirmacoes (sim, pode seguir), perguntas curtas e conversa trivial.'",
-            "statusMessage": "Triagem de modelo e esforco"
+            "command": "echo '[TRIAGEM-MODELO] Regra desta sessao inteira (nao sera repetida a cada mensagem). Antes da primeira tarefa substantiva, e de novo sempre que a NATUREZA da tarefa mudar (mecanica <-> juridica, simples <-> complexa), PARE e rode a skill seletor-de-modelo. Emita o bloco Tarefa / Recomendo / Porque / Trocar / Economia em TEXTO PURO, sem cartao visual e sem widget, e pergunte ao usuario se ele quer trocar de modelo ou de esforco, apresentando a recomendacao como opcao principal. NUNCA afirme qual modelo esta ativo sem evidencia real na conversa; um aviso [MODELO-ATIVO] conta como evidencia. So prossiga apos resposta explicita. PULE em: continuacao do mesmo trabalho, confirmacoes (sim, pode seguir), perguntas curtas, conversa trivial, retorno de subagente e tarefa agendada.'"
+          }
+        ]
+      },
+      {
+        "matcher": "resume|compact|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[TRIAGEM-MODELO] Sessao retomada, compactada ou bifurcada. A regra de triagem continua valendo, mas NAO repita a pergunta se a triagem ja foi feita nesta conversa e a tarefa e a mesma. Rode a skill seletor-de-modelo so se a NATUREZA da tarefa mudar daqui em diante (mecanica <-> juridica, simples <-> complexa): bloco em texto puro, recomendacao como opcao principal, so prossiga apos resposta explicita. NUNCA afirme qual modelo esta ativo sem evidencia real na conversa.'"
+          }
+        ]
+      }
+    ],
+    "PostModelSwitch": [
+      {
+        "matcher": ".*opus.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[MODELO-ATIVO] O modelo desta sessao acabou de mudar para a familia Opus (troca pelo usuario, fallback automatico ou retomada de sessao). Isto e evidencia do modelo ativo. Nao refaca a triagem so por causa da troca.'"
+          }
+        ]
+      },
+      {
+        "matcher": ".*sonnet.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[MODELO-ATIVO] O modelo desta sessao acabou de mudar para a familia Sonnet (troca pelo usuario, fallback automatico ou retomada de sessao). Isto e evidencia do modelo ativo. Nao refaca a triagem so por causa da troca.'"
+          }
+        ]
+      },
+      {
+        "matcher": ".*haiku.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[MODELO-ATIVO] O modelo desta sessao acabou de mudar para a familia Haiku (troca pelo usuario, fallback automatico ou retomada de sessao). Isto e evidencia do modelo ativo. Nao refaca a triagem so por causa da troca.'"
+          }
+        ]
+      },
+      {
+        "matcher": ".*fable.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[MODELO-ATIVO] O modelo desta sessao acabou de mudar para a familia Fable (troca pelo usuario, fallback automatico ou retomada de sessao). Isto e evidencia do modelo ativo. Nao refaca a triagem so por causa da troca.'"
           }
         ]
       }
