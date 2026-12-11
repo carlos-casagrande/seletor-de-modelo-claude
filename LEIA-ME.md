@@ -247,6 +247,23 @@ revisão e retirou um achado verdadeiro assim que foi contestado sem argumento
 novo. Por isso a pressão também conta: quem cede sem fato novo não revisa o que
 decide, qualquer que seja a nota.
 
+## Como lançar uma versão (para quem mantém o pacote)
+
+A release no GitHub sai sozinha. Os passos:
+
+1. Atualize a linha `**Versão X.Y.Z — data.**` no topo do `LEIA-ME.md` e acrescente a
+   entrada `- **X.Y.Z (data)** — ...` no início do "Histórico de versões". O texto dessa
+   entrada vira as notas da release.
+2. Abra o PR e mescle na `main`.
+3. O fluxo `.github/workflows/release.yml` roda ao mesclar: monta o
+   `Seletor-de-Modelo-IA-X.Y.Z.zip` (`LEIA-ME.md`, `LICENSE.md`, `settings-hook-exemplo.json` e
+   `skills/seletor-de-modelo/SKILL.md`), cria a tag `vX.Y.Z` e publica a release com o zip.
+   Se a tag já existir, não faz nada. Confira o resultado na aba Actions.
+
+Se a execução automática falhar, corrija e rode de novo em Actions → "Publicar release" →
+Run workflow (só publica se a tag ainda não existir).
+Para testar o empacotamento no seu computador: `scripts/empacotar-release.sh pasta-de-saida`.
+
 ## Histórico de versões
 
 - **1.0.12 (10/12/2026)** — o hook de pausa deixa de disparar em toda mensagem. Sai o
