@@ -14,7 +14,7 @@ description: >
 
 # Skill: Seletor de Modelo e Esforço
 
-**Versão 1.0.12 — 10/12/2026.** Se o usuário perguntar qual versão da skill está
+**Versão 1.0.13 — 11/12/2026.** Se o usuário perguntar qual versão da skill está
 instalada, responda com esta linha, e diga que o catálogo de preços abaixo é o de
 dezembro de 2026 e deve ser conferido na fonte.
 
@@ -104,7 +104,7 @@ número vira variável de argumento e corrompe o texto. Escreva "US/1M" ou
 
 ### A ressalva que vem de teste real, não de benchmark
 
-Duas medições próprias, feitas no escritório do autor, sustentam o
+Medições próprias, feitas no escritório do autor, sustentam o
 roteamento abaixo. O material dos testes (peça, gabarito, execuções) não acompanha
 este pacote: os números são relato de quem mediu, e você não tem como conferi-los
 aqui. Por isso a recomendação final desta skill é medir na sua própria tarefa.
@@ -168,20 +168,28 @@ protocolo ou a cliente.
   Num teste controlado de 13/11/2026 (n = 2, uma tarefa de revisão), o plano feito pelo Fable
   5.2 não separou do plano do Opus @ medium (+0,75 na nota do plano, +0,5 na execução, abaixo
   das margens fixadas antes, de 2,0 e 1,5) e custou 2,4× por plano.
-- **Dois erros no mesmo ponto: a terceira tentativa sobe um degrau.** Se a etapa errar duas
-  vezes no mesmo ponto, não repita no mesmo par: Haiku passa a Sonnet, Sonnet passa a Opus. No
-  Opus, mande o ponto a um subagente Fable só para ler e dizer onde está o defeito; o Opus
-  corrige com o diagnóstico, e o Fable continua sem executar. "Mesmo ponto" é o mesmo defeito,
-  apontado pelo usuário ou pela conferência; erros diferentes na mesma tarefa não contam.
-  Avise em uma linha que escalou e por quê. No fio principal a escalada é por subagente;
-  trocar o modelo da sessão continua com o usuário (`/model`). É regra de contenção, sem
-  medição própria: nasceu de um caso só, em dezembro de 2026, e serve para limitar o gasto de
-  repetir a rodada sem mudar nada.
+- **Dois erros no mesmo ponto: antes de repetir, mude alguma coisa.** Se a etapa errar duas
+  vezes no mesmo ponto, não repita no mesmo par. Primeiro, **suba o esforço um nível** (é o
+  degrau mais barato). Se o erro persistir, suba o modelo: Haiku passa a Sonnet, Sonnet passa a
+  Opus. No Opus, **pare**: devolva ao usuário o ponto exato do defeito, o que já foi tentado e
+  uma proposta (outro enfoque, dado novo, ou decisão dele). O Fable não entra nessa escada:
+  não separou do Opus em nenhum teste, e usá-lo como diagnosticador nunca foi medido. "Mesmo
+  ponto" é o mesmo defeito, apontado pelo usuário ou pela conferência; erros diferentes na
+  mesma tarefa não contam, mas a sexta correção seguida na mesma tarefa também pede parada e
+  pergunta ao usuário. Avise em uma linha que escalou e por quê. No fio principal a escalada
+  é por subagente; trocar o modelo da sessão continua com o usuário (`/model`). É regra de
+  contenção, sem medição própria: nasceu de um caso só, em dezembro de 2026, e serve para
+  limitar o gasto de repetir a rodada sem mudar nada.
 - **Etapa sem medição não se chuta.** Etapa fora da tabela, ou par nunca medido para aquele
   serviço, entra no plano como **SEM MEDIÇÃO**, com o par mais conservador que os cinco
   eixos sustentam e a proposta de um teste próprio. Nunca apresente palpite como par medido.
 - **Pedido de uma etapa só** (extrair um extrato, triar uma pilha de intimações) não precisa
-  de planejador: roda no par da tabela, numa sessão própria ou num subagente.
+  de planejador: roda no par da tabela, numa sessão própria ou num subagente. O mesmo vale
+  para várias etapas que sejam todas das Camadas 1 e 2: o planejador em Opus só se justifica
+  quando alguma etapa for da Camada 3 ou quando for preciso decidir como dividir o trabalho.
+- **Esforço do subagente.** O par da tabela inclui o esforço. Se a chamada de subagente não
+  permitir fixá-lo, use um agente definido com o campo `effort:` no frontmatter, ou diga ao
+  usuário que aquela etapa rodará no esforço padrão do modelo.
 
 ## O que esta skill NÃO faz (seja honesto sobre isso)
 
@@ -249,16 +257,18 @@ Deixe o eixo mais forte decidir:
 
 ## Regras de calibragem do esforço
 
-- **high é o padrão técnico, exceto no Opus 5.5 do que decide, que é `medium`** (o teste de
+- **high é o ponto de partida técnico da recomendação, exceto no Opus 5.5 do que decide, que é `medium`** (o teste de
   23/09/2026 o achou não pior que o Opus 5 @ high). Não recomende acima sem motivo nomeado.
 - **Faixa na tabela (`low–medium`, `medium–high`): entregue um nível só.** Comece pelo de
   baixo. Suba para o de cima quando o resultado vai a protocolo ou a cliente sem outra
   conferência, quando há armadilha conhecida (no prazo: feriado local, suspensão, termo
   inicial duvidoso) ou quando o material é longo ou confuso. Se um desses motivos já aparece
   no pedido, recomende direto o de cima. Diga o motivo no "Porquê".
-- **xhigh** — trabalho agêntico/encadeado longo. O padrão do Claude Code é `high` em todo
-  modelo com esforço, exceto o Opus 5.5, que abre em `medium` (documentação oficial "Model
-  configuration").
+- **xhigh** — trabalho agêntico/encadeado longo, **executado num fio só**. Se o trabalho for
+  dividido em etapas por subagentes, vale "Planejar e delegar": planejador em `medium`, e
+  cada etapa no par da tabela. Sobre o esforço que o próprio programa abre: no Claude Code é
+  `high` em todo modelo com esforço, exceto o Opus 5.5, que abre em `medium` (documentação
+  oficial "Model configuration"); o "padrão de fábrica" do Haiku 5.5 citado acima é o da API.
 - **max** — só quando o acerto vale mais que custo e tempo, em tarefa **fechada**
   (ex.: conferência final de cálculo de pena). Custo medido: `max` gastou cerca
   de **5× os tokens e 30× o tempo** do `low` na mesma tarefa. Não é "modo
@@ -280,10 +290,10 @@ Deixe o eixo mais forte decidir:
 | Extração de dados de extrato bancário, planilha, cadastro | Mecânico puro, volume alto, conferível num olhar |
 | Renomear/organizar arquivos, converter formato, padronizar nome | Sem juízo jurídico |
 | Extrair qualificação de partes de um documento já lido | Campo a campo, verificável |
-| Resumo de despacho ou decisão curta (o que foi determinado, para quem, prazo fixado) | Medido em teste de rotina; conferível contra o original |
+| Resumo de despacho ou decisão curta, de uma a poucas páginas (o que foi determinado, para quem, o prazo em dias que a decisão fixou) | Medido em teste de rotina; conferível contra o original. Só **transcreve** o prazo dito: o termo final vai ao cálculo de prazo (Sonnet) |
 | Cronologia de narrativa ou de documentos já lidos | Medido em teste de rotina; só reordena |
 
-> ⚠️ **Cálculo de prazo NÃO fica no Haiku.** Perder prazo mata a peça e a regra
+> ⚠️ **Cálculo de prazo NÃO fica no Haiku** (transcrever "15 dias" da decisão pode; contar o termo final, não). Perder prazo mata a peça e a regra
 > tem armadilhas (úteis × corridos, feriado local, suspensão, termo inicial).
 > Vai para Sonnet 5.5 @ medium–high, com `[VERIFICAR]` no que não for confirmável
 > na fonte.
@@ -297,14 +307,21 @@ Deixe o eixo mais forte decidir:
 | Leitura de autos volumosos — primeira passada, mapa de fatos e provas | medium |
 | Organização de documentos do caso | medium |
 | Revisão de mérito de peça pronta (achar defeito), como executor em subagente; Opus @ medium em recurso a tribunal superior, prazo fatal ou complexidade alta | medium |
-| Cálculo de prazo e conferência de tempestividade | medium–high |
+| Cálculo de prazo e conferência de tempestividade (inclui dizer a data em que o prazo vence, mesmo numa triagem) | medium–high |
+| Conferência de citações de peça pronta (a decisão ou o dispositivo existe e diz o que a peça afirma?) | medium, **SEM MEDIÇÃO**; só vale com consulta à fonte, nunca de memória; Haiku não |
 | Minuta a partir de modelo pronto; petição de juntada, ciência, expediente | high |
-| Contestação ou manifestação em matéria pacificada | high |
+| Contestação ou manifestação em matéria pacificada, **só quando o usuário já traz a tese e outro advogado confere antes do protocolo** (senão é Camada 3) | high |
 | Procuração, contrato de honorários, lista de documentos | high |
 | Pesquisa jurisprudencial **exploratória** (mapear o terreno) | high |
 | Conteúdo de comunicação e marketing | medium–high |
 | Revisão processual formal (endereçamento, requisitos, preparo) | high |
 | Polimento de redação e padrão editorial de peça pronta | medium–high |
+
+> **Linhas desta camada sem medição própria:** minuta a partir de modelo, juntada e expediente,
+> contestação pacificada, procuração e contrato, pesquisa exploratória, comunicação e
+> polimento. Os testes de 13/11/2026 mediram revisão de peça, ataque e rotina; **redação não
+> foi medida em Sonnet.** Ao recomendar uma delas, escreva no "Porquê" que o par é critério,
+> não teste. Dúvida se a matéria é pacificada ou se a peça sai sem conferência: Camada 3.
 
 ### Camada 3 — o que decide (Opus 5.5)
 | Tarefa | Esforço |
@@ -312,6 +329,8 @@ Deixe o eixo mais forte decidir:
 | Peça de mérito para protocolo (inicial, contestação controvertida, réplica) | medium |
 | Recurso: apelação, agravo, embargos, recurso especial, contrarrazões | medium |
 | Dosimetria da pena; tese de nulidade; estratégia de defesa | medium |
+| Habeas corpus; resposta à acusação; alegações finais e memoriais penais | medium |
+| Pedidos em execução penal (progressão, livramento, remição, unificação, detração) | medium |
 | Ataque adversarial à própria peça, com os autos (o Sonnet empatou na detecção e cedeu sob pressão) | medium |
 | Planejamento da sessão, no fio principal (ver "Planejar e delegar") | medium |
 | Auditoria ou planejamento de skill, hook, automação (a execução por diff conferível vai a Sonnet @ high ou subagente) | medium |
@@ -330,7 +349,7 @@ Deixe o eixo mais forte decidir:
 > O fabricante recomenda esses dois níveis só quando houver ganho medido. Ao recomendar `xhigh`,
 > escreva na linha "Porquê" que não há medição própria.
 
-### Camada 4 — exceção (Fable 5.2)
+### Camada 4 — reserva (Fable 5.2): hoje sem uso recomendado
 **No que decide, nenhum cenário.** No teste controlado de 09/11/2026 o Fable 5.2
 empatou com o Opus 5.5 em `medium`, custando 1,52×, e o ponto a mais em `high`
 ficou dentro da variação, a 2,18× o custo e o dobro do tempo. Na leitura de cache
@@ -405,13 +424,15 @@ retomar ou compactar. A regra vale a sessão inteira: pare antes da primeira tar
 substantiva, e de novo quando a natureza da tarefa mudar, e use esta skill como motor.
 Na versão curta, não repita a pergunta se a triagem já foi feita e a tarefa é a mesma.
 Um aviso `[MODELO-ATIVO]` vem do próprio Claude Code depois de uma troca de modelo:
-ele é evidência da família ativa, e a troca, sozinha, não pede nova triagem.
+ele é evidência da **família** ativa, não da versão: um Opus 5 legado e um Opus 5.5 geram o
+mesmo aviso. Para dizer "já está no par certo, siga" num par que depende da versão, peça a
+saída do `/model` ou diga que não consegue confirmar. A troca, sozinha, não pede nova triagem.
 
 1. Rode a triagem e obtenha o par recomendado.
 2. **Emita o bloco de texto** da seção "Formato da recomendação".
 3. Leve o par ao usuário **como opção principal**, com rótulos que digam quem faz o quê:
-   "Vou trocar para X (`/model <id>`)" · "Não troco: delegue a etapa a um subagente X" ·
-   "Sigo no atual". Quando couber, ofereça também um tier abaixo, com o risco nomeado. Com
+   "Troco para X: digito `/model <id>`" · "Não troco: delegue a etapa a um subagente X" ·
+   "Sigo no atual". (Quem troca é o usuário; o rótulo nunca diz que a skill troca.) Quando couber, ofereça também um tier abaixo, com o risco nomeado. Com
    plano por etapa, a pergunta é só a do planejador.
 4. **Só prossiga após resposta explícita.** Nunca afirme qual é o modelo ativo
    sem evidência na conversa.
@@ -460,9 +481,9 @@ Input: "Extrai os lançamentos desse extrato pra planilha."
 **Exemplo 2 — o cavalo de batalha**
 Input: "Chegaram 14 intimações, separa o que é prazo meu."
 ```
-**Tarefa:** Triagem de intimações e identificação de prazos.
+**Tarefa:** Triagem de intimações: separar o que gera prazo para o usuário (sem calcular o vencimento).
 **Recomendo:** Sonnet 5.5 @ low
-**Porquê:** Volume e latência; a saída é conferível item a item e não decide mérito.
+**Porquê:** Volume e latência; a saída é conferível item a item e não decide mérito. Se ele também quiser a data de vencimento, essa parte é cálculo de prazo: Sonnet 5.5 @ medium–high.
 **Trocar:** CLI → `/model claude-sonnet-5-5`
 **Economia:** Real — é a faixa de maior volume do escritório.
 ```

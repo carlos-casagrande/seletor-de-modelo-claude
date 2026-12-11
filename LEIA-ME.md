@@ -1,6 +1,6 @@
 # Seletor de Modelo e Esforço — instalação
 
-**Versão 1.0.12 — 10/12/2026.** Catálogo de dezembro de 2026.
+**Versão 1.0.13 — 11/12/2026.** Catálogo de dezembro de 2026.
 
 Pacote com uma *skill* para Claude Code que ajuda a decidir **qual modelo Claude
 usar** e **com quanto esforço**, tarefa por tarefa, com foco em trabalho
@@ -265,6 +265,16 @@ Run workflow (só publica se a tag ainda não existir).
 Para testar o empacotamento no seu computador: `scripts/empacotar-release.sh pasta-de-saida`.
 
 ## Histórico de versões
+
+- **1.0.13 (11/12/2026)** — revisão geral da lógica, só por leitura, sem teste novo. A escada
+  de escalada passa a subir primeiro o esforço, depois o modelo, e para no Opus devolvendo o
+  ponto ao usuário; o Fable deixa de diagnosticar, o que contradizia a regra que o exclui do
+  que decide. A tabela ganha habeas corpus, resposta à acusação, alegações finais, memoriais e
+  execução penal no Opus, e a conferência de citações no Sonnet, sem medição. As linhas de
+  redação do Sonnet passam a sair marcadas como sem medição, e a contestação "pacificada" só
+  fica no Sonnet quando o usuário traz a tese e outro advogado confere. Prazo: o Haiku só
+  transcreve o prazo dito, e a data de vencimento é cálculo; o hook não pula mais pergunta de
+  prazo. O aviso de modelo ativo é por família, não por versão, e a skill agora diz isso.
 
 - **1.0.12 (10/12/2026)** — o hook de pausa deixa de disparar em toda mensagem. Sai o
   `UserPromptSubmit`, que entrava também no retorno de subagente e em tarefa agendada; entram o
