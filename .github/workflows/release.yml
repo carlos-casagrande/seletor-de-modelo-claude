@@ -1,0 +1,36 @@
+name: Publicar release
+
+# Publica a release quando a versão do LEIA-ME.md ainda não tem tag.
+# Se a tag vX.Y.Z já existe, o fluxo termina sem fazer nada.
+on:
+  push:
+    branches: [main]
+    paths: [LEIA-ME.md]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Empacotar
+        run: scripts/empacotar-release.sh "$RUNNER_TEMP/saida"
+      - name: Publicar, se a versão for nova
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          versao=$(cat "$RUNNER_TEMP/saida/versao.txt")
+          tag="v$versao"
+          if gh release view "$tag" >/dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
+            echo "A tag $tag já existe; nada a publicar."
+            exit 0
+          fi
+          gh release create "$tag" \
+            "$RUNNER_TEMP/saida/Seletor-de-Modelo-IA-$versao.zip" \
+            --target "$GITHUB_SHA" \
+            --title "Seletor de Modelo e Esforço $versao" \
+            --notes-file "$RUNNER_TEMP/saida/notas.md" \
+            --latest
